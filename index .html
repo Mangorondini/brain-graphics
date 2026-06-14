@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain N Mangoro — Graphic Designer, Harare</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#0E0E0C',
+            sand:   '#F4EFE6',
+            gold:   '#C9943A',
+            forest: '#2D5A40',
+            ember:  '#B84430',
+            mist:   '#E2DDD5',
+            smoke:  '#6B6560',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body:    ['"Outfit"', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            marquee: 'marquee 28s linear infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%':   { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Outfit', system-ui, sans-serif; }
+
+    /* hero fade-up */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fu  { opacity: 0; animation: fadeUp .8s ease forwards; }
+    .d1  { animation-delay: .15s; }
+    .d2  { animation-delay: .32s; }
+    .d3  { animation-delay: .50s; }
+    .d4  { animation-delay: .68s; }
+    .d5  { animation-delay: .86s; }
+
+    /* nav transparent → frosted */
+    #nav.scrolled {
+      background: rgba(14,14,12,.92);
+      backdrop-filter: blur(14px);
+    }
+
+    /* project card hover */
+    .pcard:hover .pthumb { transform: scale(1.07); }
+    .pcard:hover .povl   { opacity: 1; }
+    .pthumb { transition: transform .6s ease; }
+    .povl   { opacity: 0; transition: opacity .35s ease; }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track  { background: #0E0E0C; }
+    ::-webkit-scrollbar-thumb  { background: #C9943A; }
+
+    /* section reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .revealed { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body class="bg-sand text-ink font-body antialiased">
+
+  <!-- ─── NAV ─── -->
+  <nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 px-6 md:px-14">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="#" class="font-display text-xl font-semibold tracking-wider text-sand select-none">BC</a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm text-mist/80">
+        <li><a href="#about"        class="hover:text-gold transition-colors duration-200">About</a></li>
+        <li><a href="#work"         class="hover:text-gold transition-colors duration-200">Work</a></li>
+        <li><a href="#services"     class="hover:text-gold transition-colors duration-200">Services</a></li>
+        <li><a href="#testimonials" class="hover:text-gold transition-colors duration-200">Clients</a></li>
+        <li>
+          <a href="#contact" class="border border-gold/70 text-gold px-5 py-2 text-xs uppercase tracking-widest hover:bg-gold hover:text-ink transition-all duration-200">
+            Hire Me
+          </a>
+        </li>
+      </ul>
+
+      <button id="hbtn" class="md:hidden text-sand" aria-label="Open menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── MOBILE MENU ─── -->
+  <div id="mmenu" class="hidden fixed inset-0 z-40 bg-ink flex-col items-center justify-center text-center">
+    <button id="hclose" class="absolute top-5 right-6 text-sand" aria-label="Close menu">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <ul class="space-y-8">
+      <li><a href="#about"        class="font-display text-4xl text-sand hover:text-gold transition-colors mlink">About</a></li>
+      <li><a href="#work"         class="font-display text-4xl text-sand hover:text-gold transition-colors mlink">Work</a></li>
+      <li><a href="#services"     class="font-display text-4xl text-sand hover:text-gold transition-colors mlink">Services</a></li>
+      <li><a href="#testimonials" class="font-display text-4xl text-sand hover:text-gold transition-colors mlink">Clients</a></li>
+      <li><a href="#contact"      class="font-display text-4xl text-gold mlink">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section class="min-h-screen bg-ink flex flex-col justify-end px-6 md:px-14 pb-16 md:pb-24 relative overflow-hidden">
+
+    <!-- Decorative concentric ring (Zimbabwe-coin motif) -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none opacity-[0.035]" aria-hidden="true">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="250" cy="250" r="240" stroke="#C9943A" stroke-width="1" fill="none"/>
+        <circle cx="250" cy="250" r="190" stroke="#C9943A" stroke-width="1" fill="none"/>
+        <circle cx="250" cy="250" r="140" stroke="#C9943A" stroke-width="1" fill="none"/>
+        <circle cx="250" cy="250" r="90"  stroke="#C9943A" stroke-width="1" fill="none"/>
+        <line x1="10"  y1="250" x2="490" y2="250" stroke="#C9943A" stroke-width="0.5"/>
+        <line x1="250" y1="10"  x2="250" y2="490" stroke="#C9943A" stroke-width="0.5"/>
+        <line x1="74"  y1="74"  x2="426" y2="426" stroke="#C9943A" stroke-width="0.5"/>
+        <line x1="426" y1="74"  x2="74"  y2="426" stroke="#C9943A" stroke-width="0.5"/>
+      </svg>
+    </div>
+
+    <!-- Location tag -->
+    <div class="absolute top-8 right-6 md:right-14 text-right fu d1">
+      <p class="text-smoke text-xs tracking-[.22em] uppercase">Harare, Zimbabwe</p>
+      <p class="text-gold/70  text-xs tracking-[.22em] uppercase mt-0.5">Open to new projects</p>
+    </div>
+
+    <!-- Vertical label -->
+    <p class="hidden md:block absolute left-5 top-1/2 -translate-y-1/2 -rotate-90 text-smoke/50 text-xs tracking-[.25em] uppercase select-none">
+      Portfolio 2024
+    </p>
+
+    <div class="max-w-7xl mx-auto w-full">
+      <p class="fu d1 text-gold text-xs uppercase tracking-[.3em] mb-6">Graphic Designer &amp; Visual Storyteller</p>
+
+      <h1 class="fu d2 font-display font-light text-sand leading-[.9]" style="font-size: clamp(3.8rem, 12vw, 9.5rem);">
+        Brian<br><em class="text-gold">Chikwanda</em>
+      </h1>
+
+      <div class="fu d3 w-20 h-px bg-gold mt-8 mb-8"></div>
+
+      <div class="fu d4 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <p class="font-display font-light italic text-mist/80 leading-relaxed max-w-md" style="font-size: clamp(1.1rem, 2.2vw, 1.5rem);">
+          Shaping brands with bold intention — from Harare to the world.
+        </p>
+        <div class="flex items-center gap-3 text-smoke text-xs uppercase tracking-widest">
+          <span>Scroll to explore</span>
+          <svg class="w-4 h-10" viewBox="0 0 16 40" fill="none" aria-hidden="true">
+            <line x1="8" y1="0" x2="8" y2="30" stroke="#6B6560" stroke-width="1"/>
+            <polyline points="3,24 8,30 13,24" stroke="#6B6560" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GOLD MARQUEE ─── -->
+  <div class="bg-gold py-3 overflow-hidden" aria-hidden="true">
+    <div class="flex whitespace-nowrap animate-marquee">
+      <!-- First copy -->
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Brand Identity</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Print &amp; Editorial</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Digital Design</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Packaging</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Art Direction</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Typography</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Event Branding</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Brand Identity</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Print &amp; Editorial</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Digital Design</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Packaging</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Art Direction</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Typography</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+      <span class="text-ink text-[11px] font-medium uppercase tracking-[.22em] mx-6">Event Branding</span>
+      <span class="text-ink mx-4 text-xs">✦</span>
+    </div>
+  </div>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about" class="bg-sand py-24 md:py-36 px-6 md:px-14">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-28 items-start">
+
+      <!-- Text -->
+      <div class="reveal">
+        <p class="text-gold text-xs uppercase tracking-[.3em] mb-5">About</p>
+        <h2 class="font-display font-light leading-tight text-5xl md:text-6xl mb-8">
+          Design as a<br><em class="text-ember">cultural act.</em>
+        </h2>
+        <div class="space-y-5 text-smoke text-[15px] leading-[1.8]">
+          <p>I'm Brian Chikwanda — a Harare-based graphic designer with over eight years of experience building visual identities, editorial systems, and brand languages for Zimbabwe's most ambitious organisations.</p>
+          <p>My work draws on the richness of Zimbabwean culture — the intricate geometry of Great Zimbabwe's stone walls, the vibrant colour of Mbare's urban life, the dignified gold of the Zimbabwe Bird — and channels it into design that is globally fluent yet unmistakably rooted.</p>
+          <p>I've partnered with government agencies, luxury hospitality groups, NGOs, and consumer brands to build communications that resonate. Every project starts with the same question: <em class="text-ink font-medium">what does this organisation look like when it finally tells the truth about itself?</em></p>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="#work"    class="bg-ink text-sand text-xs uppercase tracking-widest px-7 py-4 hover:bg-forest transition-colors duration-200">See My Work</a>
+          <a href="#contact" class="border border-ink text-ink text-xs uppercase tracking-widest px-7 py-4 hover:bg-ink hover:text-sand transition-colors duration-200">Get in Touch</a>
+        </div>
+      </div>
+
+      <!-- Visual + Stats -->
+      <div class="reveal">
+        <!-- Portrait placeholder -->
+        <div class="relative mb-10 overflow-hidden aspect-[4/5]">
+          <div class="absolute inset-0" style="background: linear-gradient(140deg,#1C3A28 0%,#0E0E0C 55%,#7A5A20 100%);"></div>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="w-24 h-24 rounded-full border border-sand/20 flex items-center justify-center mb-4">
+              <span class="font-display text-4xl text-sand/60 font-light">BC</span>
+            </div>
+            <p class="text-sand/30 text-xs tracking-widest uppercase">Brian Chikwanda</p>
+            <p class="text-gold/40 text-xs tracking-widest uppercase mt-1">Harare, Zimbabwe</p>
+          </div>
+          <!-- Corner accents -->
+          <div class="absolute top-5 left-5 w-10 h-10 border-t border-l border-gold/40 pointer-events-none"></div>
+          <div class="absolute bottom-5 right-5 w-10 h-10 border-b border-r border-gold/40 pointer-events-none"></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 text-center">
+          <div>
+            <p class="font-display text-5xl font-light">8<span class="text-gold">+</span></p>
+            <p class="text-smoke text-xs uppercase tracking-widest mt-1">Years</p>
+          </div>
+          <div class="border-x border-mist">
+            <p class="font-display text-5xl font-light">60<span class="text-gold">+</span></p>
+            <p class="text-smoke text-xs uppercase tracking-widest mt-1">Projects</p>
+          </div>
+          <div>
+            <p class="font-display text-5xl font-light">35<span class="text-gold">+</span></p>
+            <p class="text-smoke text-xs uppercase tracking-widest mt-1">Clients</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WORK ─── -->
+  <section id="work" class="bg-ink py-24 md:py-36 px-6 md:px-14">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between mb-14">
+        <div>
+          <p class="text-gold text-xs uppercase tracking-[.3em] mb-4">Selected Work</p>
+          <h2 class="font-display font-light text-sand text-5xl md:text-6xl leading-tight">
+            Stories told<br>through design.
+          </h2>
+        </div>
+        <p class="text-smoke text-sm max-w-xs mt-6 md:mt-0 leading-relaxed">
+          A curated selection of projects rooted in Zimbabwe's cultural and commercial landscape.
+        </p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- 1 — ZTA Annual Report (wide) -->
+        <article class="pcard cursor-pointer md:col-span-2 reveal group">
+          <div class="overflow-hidden aspect-video relative">
+            <div class="pthumb absolute inset-0" style="background:linear-gradient(135deg,#14381E 0%,#2D5A40 55%,#4E9060 100%);">
+              <div class="absolute inset-0 flex items-center justify-center p-8">
+                <div class="text-center">
+                  <div class="w-14 h-14 border border-gold/30 rotate-45 mx-auto mb-5"></div>
+                  <p class="font-display text-sand/50 text-3xl italic">Annual Report</p>
+                  <p class="text-gold/60 text-[10px] tracking-widest uppercase mt-3">2023 — Discover Zimbabwe</p>
+                </div>
+              </div>
+            </div>
+            <div class="povl absolute inset-0 bg-forest/90 flex flex-col justify-end p-7">
+              <span class="text-gold text-[10px] uppercase tracking-widest mb-2">Print &amp; Editorial</span>
+              <h3 class="text-sand font-display text-2xl font-light">Zimbabwe Tourism Authority — Annual Report 2023</h3>
+              <p class="text-mist text-sm mt-2 leading-relaxed">A 96-page report reframing Zimbabwe's tourism narrative through lyrical photography and bold data infographics.</p>
+              <span class="text-gold text-xs mt-5 inline-flex items-center gap-2">View Project <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+            </div>
+          </div>
+          <div class="pt-4 pb-7 border-b border-smoke/20">
+            <span class="text-gold text-[10px] uppercase tracking-widest">Print &amp; Editorial</span>
+            <h3 class="text-sand font-display text-lg mt-1 font-light">Zimbabwe Tourism Authority — Annual Report 2023</h3>
+          </div>
+        </article>
+
+        <!-- 2 — NetOne -->
+        <article class="pcard cursor-pointer reveal group">
+          <div class="overflow-hidden aspect-video relative">
+            <div class="pthumb absolute inset-0" style="background:linear-gradient(135deg,#10103C 0%,#22228A 55%,#4848CC 100%);">
+              <div class="absolute inset-0 flex items-center justify-center p-8">
+                <div class="text-center">
+                  <p class="font-display text-7xl font-bold text-sand/10 tracking-wide">N1</p>
+                  <div class="h-px w-12 bg-gold/30 mx-auto my-3"></div>
+                  <p class="text-sand/40 text-[10px] tracking-widest uppercase">Brand Refresh</p>
+                </div>
+              </div>
+            </div>
+            <div class="povl absolute inset-0 bg-[#10103C]/90 flex flex-col justify-end p-7">
+              <span class="text-gold text-[10px] uppercase tracking-widest mb-2">Brand Identity</span>
+              <h3 class="text-sand font-display text-2xl font-light">NetOne Telecom — Brand Refresh</h3>
+              <p class="text-mist text-sm mt-2 leading-relaxed">Visual identity system, brand guidelines &amp; rollout toolkit for Zimbabwe's largest mobile network.</p>
+              <span class="text-gold text-xs mt-5">View Project →</span>
+            </div>
+          </div>
+          <div class="pt-4 pb-7 border-b border-smoke/20">
+            <span class="text-gold text-[10px] uppercase tracking-widest">Brand Identity</span>
+            <h3 class="text-sand font-display text-lg mt-1 font-light">NetOne Telecom — Brand Refresh</h3>
+          </div>
+        </article>
+
+        <!-- 3 — HIFA -->
+        <article class="pcard cursor-pointer reveal group">
+          <div class="overflow-hidden aspect-video relative">
+            <div class="pthumb absolute inset-0" style="background:linear-gradient(135deg,#4A0A00 0%,#B84430 55%,#E86830 100%);">
+              <div class="absolute inset-0 flex items-center justify-center p-8">
+                <div class="text-center">
+                  <p class="font-display text-5xl font-bold text-sand/15 tracking-widest">HIFA</p>
+                  <div class="flex gap-1 justify-center mt-4">
+                    <div class="h-10 w-px bg-gold/30"></div>
+                    <div class="h-10 w-px bg-gold/30 mt-2"></div>
+                    <div class="h-10 w-px bg-gold/30"></div>
+                    <div class="h-10 w-px bg-gold/30 mt-2"></div>
+                    <div class="h-10 w-px bg-gold/30"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="povl absolute inset-0 bg-ember/90 flex flex-col justify-end p-7">
+              <span class="text-ink/70 text-[10px] uppercase tracking-widest mb-2">Event Branding</span>
+              <h3 class="text-ink font-display text-2xl font-light">HIFA 2023 — Poster Series</h3>
+              <p class="text-ink/70 text-sm mt-2 leading-relaxed">A seven-piece poster series for the Harare International Festival of the Arts, blending Ndebele geometry with Swiss grid discipline.</p>
+              <span class="text-ink text-xs mt-5">View Project →</span>
+            </div>
+          </div>
+          <div class="pt-4 pb-7 border-b border-smoke/20">
+            <span class="text-gold text-[10px] uppercase tracking-widest">Event Branding</span>
+            <h3 class="text-sand font-display text-lg mt-1 font-light">HIFA 2023 — Poster Series</h3>
+          </div>
+        </article>
+
+        <!-- 4 — Victoria Falls Lodge (wide) -->
+        <article class="pcard cursor-pointer md:col-span-2 reveal group">
+          <div class="overflow-hidden relative" style="aspect-ratio:16/7;">
+            <div class="pthumb absolute inset-0" style="background:linear-gradient(135deg,#1A1005 0%,#4A3010 45%,#C9943A 100%);">
+              <div class="absolute inset-0 flex items-center justify-center p-12">
+                <div class="text-center">
+                  <p class="font-display text-8xl font-light text-sand/8 tracking-widest">VF</p>
+                  <p class="font-display text-xl italic text-sand/30 -mt-4">Mosi-oa-Tunya</p>
+                  <div class="flex items-center justify-center gap-3 mt-4">
+                    <div class="h-px w-14 bg-gold/25"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-gold/25"></div>
+                    <div class="h-px w-14 bg-gold/25"></div>
+                  </div>
+                  <p class="text-sand/20 text-[10px] tracking-widest uppercase mt-3">Luxury Brand Identity</p>
+                </div>
+              </div>
+            </div>
+            <div class="povl absolute inset-0 bg-[#1A1005]/92 flex flex-col justify-end p-8">
+              <span class="text-gold text-[10px] uppercase tracking-widest mb-2">Luxury Branding</span>
+              <h3 class="text-sand font-display text-3xl font-light">Mosi-oa-Tunya Lodge — Brand Identity</h3>
+              <p class="text-mist text-sm mt-2 leading-relaxed max-w-lg">Full brand identity, hand-crafted stationery suite, in-room collateral, and signage system for a five-star boutique lodge overlooking Victoria Falls.</p>
+              <span class="text-gold text-xs mt-5">View Project →</span>
+            </div>
+          </div>
+          <div class="pt-4 pb-7 border-b border-smoke/20">
+            <span class="text-gold text-[10px] uppercase tracking-widest">Luxury Branding</span>
+            <h3 class="text-sand font-display text-lg mt-1 font-light">Mosi-oa-Tunya Lodge — Brand Identity &amp; Collateral</h3>
+          </div>
+        </article>
+
+        <!-- 5 — OK Zimbabwe -->
+        <article class="pcard cursor-pointer reveal group">
+          <div class="overflow-hidden aspect-video relative">
+            <div class="pthumb absolute inset-0" style="background:linear-gradient(135deg,#062030 0%,#0D4860 55%,#1A80A0 100%);">
+              <div class="absolute inset-0 flex items-center justify-center p-8">
+                <div class="text-center">
+                  <p class="font-display text-4xl font-bold text-sand/15 tracking-widest">OK</p>
+                  <div class="grid grid-cols-3 gap-1 mt-4 mx-auto w-20">
+                    <div class="aspect-square bg-sand/10 rounded-sm"></div>
+                    <div class="aspect-square bg-gold/20 rounded-sm"></div>
+                    <div class="aspect-square bg-sand/10 rounded-sm"></div>
+                    <div class="aspect-square bg-gold/20 rounded-sm"></div>
+                    <div class="aspect-square bg-sand/10 rounded-sm"></div>
+                    <div class="aspect-square bg-gold/20 rounded-sm"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="povl absolute inset-0 bg-[#062030]/90 flex flex-col justify-end p-7">
+              <span class="text-gold text-[10px] uppercase tracking-widest mb-2">Packaging Design</span>
+              <h3 class="text-sand font-display text-2xl font-light">OK Zimbabwe — Taste of Home</h3>
+              <p class="text-mist text-sm mt-2 leading-relaxed">Festive packaging campaign across 24 own-brand SKUs celebrating Zimbabwe's culinary identity.</p>
+              <span class="text-gold text-xs mt-5">View Project →</span>
+            </div>
+          </div>
+          <div class="pt-4 pb-7 border-b border-smoke/20">
+            <span class="text-gold text-[10px] uppercase tracking-widest">Packaging Design</span>
+            <h3 class="text-sand font-display text-lg mt-1 font-light">OK Zimbabwe — Taste of Home Campaign</h3>
+          </div>
+        </article>
+
+        <!-- 6 — Zimbabwe Book Fair -->
+        <article class="pcard cursor-pointer md:col-span-2 reveal group">
+          <div class="overflow-hidden aspect-video relative">
+            <div class="pthumb absolute inset-0" style="background:linear-gradient(135deg,#1E1C08 0%,#3C3810 55%,#6A6420 100%);">
+              <div class="absolute inset-0 flex items-center justify-center p-8">
+                <div class="flex gap-3 items-end">
+                  <div class="w-8 h-14 bg-sand/10 rounded-sm"></div>
+                  <div class="w-6 h-10 bg-sand/15 rounded-sm"></div>
+                  <div class="w-10 h-16 bg-gold/15 rounded-sm"></div>
+                  <div class="w-7 h-11 bg-sand/10 rounded-sm"></div>
+                  <div class="w-5 h-9 bg-sand/15 rounded-sm"></div>
+                  <div class="w-9 h-14 bg-sand/10 rounded-sm"></div>
+                </div>
+              </div>
+            </div>
+            <div class="povl absolute inset-0 bg-[#1E1C08]/92 flex flex-col justify-end p-7">
+              <span class="text-gold text-[10px] uppercase tracking-widest mb-2">Event Identity</span>
+              <h3 class="text-sand font-display text-2xl font-light">Zimbabwe International Book Fair 2022 — Identity &amp; Wayfinding</h3>
+              <p class="text-mist text-sm mt-2 leading-relaxed">Complete festival identity, environmental graphics, wayfinding signage, and publication design for Africa's oldest book fair.</p>
+              <span class="text-gold text-xs mt-5">View Project →</span>
+            </div>
+          </div>
+          <div class="pt-4 pb-7 border-b border-smoke/20">
+            <span class="text-gold text-[10px] uppercase tracking-widest">Event Identity</span>
+            <h3 class="text-sand font-display text-lg mt-1 font-light">Zimbabwe International Book Fair 2022 — Identity System</h3>
+          </div>
+        </article>
+
+        <!-- 7 — EcoBank -->
+        <article class="pcard cursor-pointer reveal group">
+          <div class="overflow-hidden aspect-video relative">
+            <div class="pthumb absolute inset-0" style="background:linear-gradient(135deg,#0A2A18 0%,#166038 55%,#22A060 100%);">
+              <div class="absolute inset-0 flex items-center justify-center p-8">
+                <div class="text-center">
+                  <div class="w-12 h-12 border border-gold/30 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <p class="font-display text-sand/40 text-xl font-bold">E</p>
+                  </div>
+                  <p class="text-sand/30 text-[10px] tracking-widest uppercase">EcoBank Zimbabwe</p>
+                  <p class="text-gold/40 text-[10px] tracking-widest uppercase mt-1">Digital Campaign</p>
+                </div>
+              </div>
+            </div>
+            <div class="povl absolute inset-0 bg-[#0A2A18]/92 flex flex-col justify-end p-7">
+              <span class="text-gold text-[10px] uppercase tracking-widest mb-2">Digital &amp; Campaign</span>
+              <h3 class="text-sand font-display text-2xl font-light">EcoBank Zimbabwe — "Grow with Us" Campaign</h3>
+              <p class="text-mist text-sm mt-2 leading-relaxed">OOH, digital, and in-branch collateral for EcoBank's 2022 SME growth initiative.</p>
+              <span class="text-gold text-xs mt-5">View Project →</span>
+            </div>
+          </div>
+          <div class="pt-4 pb-7 border-b border-smoke/20">
+            <span class="text-gold text-[10px] uppercase tracking-widest">Digital &amp; Campaign</span>
+            <h3 class="text-sand font-display text-lg mt-1 font-light">EcoBank Zimbabwe — "Grow with Us" Campaign</h3>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="text-center mt-14 reveal">
+        <a href="#" class="border border-smoke/50 text-smoke text-xs uppercase tracking-widest px-10 py-4 hover:border-gold hover:text-gold transition-colors duration-200 inline-block">
+          View All Projects
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─── -->
+  <section id="services" class="bg-sand py-24 md:py-36 px-6 md:px-14">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal">
+        <p class="text-gold text-xs uppercase tracking-[.3em] mb-4">Services</p>
+        <h2 class="font-display font-light text-5xl md:text-6xl leading-tight mb-14">
+          What I bring<br>to every brief.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border border-mist reveal">
+
+        <!-- S1 -->
+        <div class="p-9 md:p-11 border-b md:border-b-0 md:border-r border-mist group hover:bg-ink transition-colors duration-300 cursor-default">
+          <svg class="w-9 h-9 text-gold mb-8 stroke-current" fill="none" stroke-width="1" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="3" y="3" width="30" height="30" rx="2"/>
+            <circle cx="18" cy="18" r="7"/>
+            <line x1="18" y1="3" x2="18" y2="11"/>
+            <line x1="18" y1="25" x2="18" y2="33"/>
+            <line x1="3" y1="18" x2="11" y2="18"/>
+            <line x1="25" y1="18" x2="33" y2="18"/>
+          </svg>
+          <h3 class="font-display text-2xl mb-4 group-hover:text-sand transition-colors">Brand Identity</h3>
+          <p class="text-smoke text-sm leading-[1.8] group-hover:text-mist/80 transition-colors">Logo systems, colour palettes, typography, and brand guidelines that give organisations a distinctive voice across every touchpoint — from business card to billboard.</p>
+          <ul class="mt-7 space-y-2 text-xs text-smoke/70 group-hover:text-mist/60 transition-colors">
+            <li>— Logo &amp; mark design</li>
+            <li>— Brand guidelines &amp; playbooks</li>
+            <li>— Visual identity systems</li>
+          </ul>
+        </div>
+
+        <!-- S2 -->
+        <div class="p-9 md:p-11 border-b md:border-b-0 md:border-r border-mist group hover:bg-ink transition-colors duration-300 cursor-default">
+          <svg class="w-9 h-9 text-gold mb-8 stroke-current" fill="none" stroke-width="1" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="3" y="5" width="30" height="26" rx="1"/>
+            <line x1="9" y1="13" x2="27" y2="13"/>
+            <line x1="9" y1="18" x2="27" y2="18"/>
+            <line x1="9" y1="23" x2="20" y2="23"/>
+          </svg>
+          <h3 class="font-display text-2xl mb-4 group-hover:text-sand transition-colors">Print &amp; Editorial</h3>
+          <p class="text-smoke text-sm leading-[1.8] group-hover:text-mist/80 transition-colors">Annual reports, magazines, brochures, and campaign collateral designed with the craft and precision that print demands. Every page earns its place.</p>
+          <ul class="mt-7 space-y-2 text-xs text-smoke/70 group-hover:text-mist/60 transition-colors">
+            <li>— Annual reports &amp; impact reports</li>
+            <li>— Magazine &amp; editorial layouts</li>
+            <li>— Brochures, lookbooks, menus</li>
+          </ul>
+        </div>
+
+        <!-- S3 -->
+        <div class="p-9 md:p-11 group hover:bg-ink transition-colors duration-300 cursor-default">
+          <svg class="w-9 h-9 text-gold mb-8 stroke-current" fill="none" stroke-width="1" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="3" y="7" width="30" height="20" rx="2"/>
+            <line x1="13" y1="31" x2="23" y2="31"/>
+            <line x1="18" y1="27" x2="18" y2="31"/>
+            <circle cx="18" cy="17" r="5"/>
+          </svg>
+          <h3 class="font-display text-2xl mb-4 group-hover:text-sand transition-colors">Digital &amp; Campaign</h3>
+          <p class="text-smoke text-sm leading-[1.8] group-hover:text-mist/80 transition-colors">Campaign artwork, social media templates, and presentation design that translate your brand into the feeds and screens where your audience lives.</p>
+          <ul class="mt-7 space-y-2 text-xs text-smoke/70 group-hover:text-mist/60 transition-colors">
+            <li>— Campaign artwork &amp; OOH</li>
+            <li>— Social media templates</li>
+            <li>— Pitch &amp; presentation design</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─── -->
+  <section id="testimonials" class="bg-forest py-24 md:py-36 px-6 md:px-14">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal">
+        <p class="text-gold text-xs uppercase tracking-[.3em] mb-4">Client Voices</p>
+        <h2 class="font-display font-light text-sand text-5xl md:text-6xl leading-tight mb-14">
+          Trusted by<br>Zimbabwe's best.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+
+        <blockquote class="bg-sand/10 p-8">
+          <p class="font-display text-5xl text-gold/25 leading-none mb-4" aria-hidden="true">"</p>
+          <p class="text-sand text-sm leading-[1.9] italic mb-7">Brian transformed our annual report from a compliance document into something our stakeholders actually want to read. His ability to make data beautiful is unmatched.</p>
+          <footer class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+              <span class="text-sand/70 font-display text-sm">TM</span>
+            </div>
+            <div>
+              <p class="text-sand text-sm font-medium">Tariro Mhonde</p>
+              <p class="text-sand/45 text-xs mt-0.5">Communications Director, Zimbabwe Tourism Authority</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="bg-sand/10 p-8">
+          <p class="font-display text-5xl text-gold/25 leading-none mb-4" aria-hidden="true">"</p>
+          <p class="text-sand text-sm leading-[1.9] italic mb-7">When we needed to modernise the NetOne brand without losing recognition, Brian was our first call. He balanced respect for our heritage with genuine creative ambition.</p>
+          <footer class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+              <span class="text-sand/70 font-display text-sm">CM</span>
+            </div>
+            <div>
+              <p class="text-sand text-sm font-medium">Chidi Masiyiwa</p>
+              <p class="text-sand/45 text-xs mt-0.5">Head of Marketing, NetOne Telecommunications</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="bg-sand/10 p-8">
+          <p class="font-display text-5xl text-gold/25 leading-none mb-4" aria-hidden="true">"</p>
+          <p class="text-sand text-sm leading-[1.9] italic mb-7">HIFA has worked with many designers. Brian understood the festival's soul from our first meeting. The 2023 poster series was our most celebrated to date. We'll always come back.</p>
+          <footer class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+              <span class="text-sand/70 font-display text-sm">AN</span>
+            </div>
+            <div>
+              <p class="text-sand text-sm font-medium">Amara Ncube</p>
+              <p class="text-sand/45 text-xs mt-0.5">Festival Director, HIFA Zimbabwe</p>
+            </div>
+          </footer>
+        </blockquote>
+
+      </div>
+
+      <!-- Brand logos strip -->
+      <div class="mt-20 pt-12 border-t border-sand/10 reveal">
+        <p class="text-sand/25 text-[10px] uppercase tracking-widest text-center mb-8">Brands I've worked with</p>
+        <div class="flex flex-wrap justify-center gap-x-10 gap-y-4 items-center">
+          <span class="text-sand/25 text-xs font-light uppercase tracking-widest">Zimbabwe Tourism Authority</span>
+          <span class="text-sand/15">·</span>
+          <span class="text-sand/25 text-xs font-light uppercase tracking-widest">NetOne</span>
+          <span class="text-sand/15">·</span>
+          <span class="text-sand/25 text-xs font-light uppercase tracking-widest">HIFA</span>
+          <span class="text-sand/15">·</span>
+          <span class="text-sand/25 text-xs font-light uppercase tracking-widest">OK Zimbabwe</span>
+          <span class="text-sand/15">·</span>
+          <span class="text-sand/25 text-xs font-light uppercase tracking-widest">EcoBank Zimbabwe</span>
+          <span class="text-sand/15">·</span>
+          <span class="text-sand/25 text-xs font-light uppercase tracking-widest">ZIBF</span>
+          <span class="text-sand/15">·</span>
+          <span class="text-sand/25 text-xs font-light uppercase tracking-widest">Mosi-oa-Tunya Lodge</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact" class="bg-ink py-24 md:py-36 px-6 md:px-14">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl reveal">
+        <p class="text-gold text-xs uppercase tracking-[.3em] mb-6">Let's Talk</p>
+        <h2 class="font-display font-light text-sand leading-tight mb-8" style="font-size:clamp(3rem,7vw,5.5rem);">
+          Have a project<br><em class="text-gold">in mind?</em>
+        </h2>
+        <p class="text-smoke text-base leading-[1.8] mb-12 max-w-lg">
+          Whether you're launching a brand, refreshing an identity, or need a reliable design partner for your next campaign — let's start with a conversation.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-14">
+          <a href="mailto:hello@brianchikwanda.co.zw" class="bg-gold text-ink text-xs uppercase tracking-widest px-8 py-4 hover:bg-sand transition-colors duration-200 text-center">
+            hello@brianchikwanda.co.zw
+          </a>
+          <a href="tel:+263771234567" class="border border-smoke text-smoke text-xs uppercase tracking-widest px-8 py-4 hover:border-gold hover:text-gold transition-colors duration-200 text-center">
+            +263 77 123 4567
+          </a>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-smoke text-xs uppercase tracking-widest hover:text-gold transition-colors">Instagram</a>
+          <span class="text-smoke/30 text-sm">—</span>
+          <a href="#" class="text-smoke text-xs uppercase tracking-widest hover:text-gold transition-colors">Behance</a>
+          <span class="text-smoke/30 text-sm">—</span>
+          <a href="#" class="text-smoke text-xs uppercase tracking-widest hover:text-gold transition-colors">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="py-7 px-6 md:px-14" style="background:#08080A;">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <p class="font-display text-gold text-lg tracking-wide">Brian Chikwanda</p>
+      <p class="text-smoke/50 text-xs">© 2024 Brian Chikwanda. All rights reserved. Harare, Zimbabwe.</p>
+      <p class="text-smoke/25 text-xs">Portfolio — for illustration purposes only</p>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ─── -->
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile menu
+    const mmenu = document.getElementById('mmenu');
+    document.getElementById('hbtn').addEventListener('click', () => {
+      mmenu.classList.remove('hidden');
+      mmenu.classList.add('flex');
+    });
+    document.getElementById('hclose').addEventListener('click', () => {
+      mmenu.classList.add('hidden');
+      mmenu.classList.remove('flex');
+    });
+    document.querySelectorAll('.mlink').forEach(l => l.addEventListener('click', () => {
+      mmenu.classList.add('hidden');
+      mmenu.classList.remove('flex');
+    }));
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
